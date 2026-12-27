@@ -1,0 +1,79 @@
+---
+import { education, languages } from '../../data/education';
+import type { Locale } from '../../i18n/ui';
+import { formatRange, useTranslations } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section id="education" class="section" aria-labelledby="education-title">
+  <div class="container columns">
+    <div>
+      <h2 id="education-title">{t('section.education')}</h2>
+      <ul class="list">
+        {
+          education.map((item) => (
+            <li>
+              <h3>{item.title[locale]}</h3>
+              <p class="muted">
+                {item.institution} · <span class="mono">{formatRange(item.start, item.end, locale)}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h2 id="languages-title">{t('section.languages')}</h2>
+      <dl class="list">
+        {
+          languages.map((language) => (
+            <div>
+              <dt>{language.name[locale]}</dt>
+              <dd class="muted">{language.level[locale]}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .columns {
+    display: grid;
+    gap: var(--space-12);
+  }
+
+  @media (min-width: 48rem) {
+    .columns {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+
+  .list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  h3 {
+    margin-bottom: var(--space-1);
+  }
+
+  p,
+  dd {
+    margin: 0;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+// Root `/` redirects to the default locale. A meta refresh works on any static host;
+// configure a 301 in the web server for best SEO (see README).
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { defaultLocale } from '../i18n/ui';
+
+const target = getRelativeLocaleUrl(defaultLocale);
+const canonical = new URL(target, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={defaultLocale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manuel Ignacio Canavari</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+  </head>
+  <body>
+    <p><a href={target}>Manuel Ignacio Canavari</a></p>
+  </body>
+</html>

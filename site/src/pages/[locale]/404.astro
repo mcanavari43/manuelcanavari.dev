@@ -1,0 +1,19 @@
+---
+// Localized 404 pages: /es/404/, /it/404/, /en/404/.
+// Map them per locale in the web server (see README).
+import NotFound from '../../components/NotFound.astro';
+import { locales, type Locale } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+---
+
+<BaseLayout locale={locale} title={`404 · ${t('notFound.title')}`} noindex>
+  <NotFound locale={locale} />
+</BaseLayout>

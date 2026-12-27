@@ -1,0 +1,113 @@
+---
+import { profile } from '../../config/profile';
+import { cvHref } from '../../config/site';
+import type { Locale, UiKey } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const metrics: { value: UiKey; label: UiKey }[] = [
+  { value: 'metric.provisioning.value', label: 'metric.provisioning.label' },
+  { value: 'metric.isp.value', label: 'metric.isp.label' },
+  { value: 'metric.tests.value', label: 'metric.tests.label' },
+];
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <p class="prompt mono" aria-hidden="true"><span class="accent">$</span> whoami</p>
+    <h1 id="hero-title">{profile.name}</h1>
+    <p class="headline">{profile.headline[locale]}</p>
+    <p class="location muted">{profile.location[locale]}</p>
+    <p class="bio">{profile.bio[locale]}</p>
+
+    <div class="ctas">
+      <a class="btn btn-primary" href={cvHref(locale)} type="application/pdf">{t('hero.cv')}</a>
+      <a class="btn btn-secondary" href="#projects">{t('hero.projects')}</a>
+    </div>
+
+    <h2 class="visually-hidden">{t('hero.metrics')}</h2>
+    <ul class="metrics">
+      {
+        metrics.map((metric) => (
+          <li class="card metric">
+            <span class="metric-value mono">{t(metric.value)}</span>
+            <span class="metric-label muted">{t(metric.label)}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-12) var(--space-16);
+  }
+
+  .prompt {
+    margin-bottom: var(--space-2);
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+  }
+
+  .accent {
+    color: var(--accent);
+  }
+
+  h1 {
+    margin-bottom: var(--space-2);
+  }
+
+  .headline {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+
+  .location {
+    margin-bottom: var(--space-6);
+  }
+
+  .bio {
+    max-width: 42rem;
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block: var(--space-8);
+  }
+
+  .metrics {
+    display: grid;
+    gap: var(--space-4);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .metrics {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .metric {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .metric-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+</style>

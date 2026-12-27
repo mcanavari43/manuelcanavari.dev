@@ -1,0 +1,58 @@
+---
+import { skillGroups, type Skill } from '../../data/skills';
+import type { Locale } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const label = (skill: Skill) => (typeof skill === 'string' ? skill : skill[locale]);
+---
+
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <div class="container">
+    <h2 id="skills-title">{t('section.skills')}</h2>
+    <dl class="groups">
+      {
+        skillGroups.map((group) => (
+          <div class="group">
+            <dt>{group.label[locale]}</dt>
+            <dd>
+              <ul class="tags">
+                {group.items.map((skill) => (
+                  <li class="tag">{label(skill)}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .groups {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .groups {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  dt {
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+
+  dd {
+    margin: 0;
+  }
+</style>

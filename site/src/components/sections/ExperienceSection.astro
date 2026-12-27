@@ -1,0 +1,81 @@
+---
+import { experience } from '../../data/experience';
+import type { Locale } from '../../i18n/ui';
+import { formatRange, useTranslations } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <div class="container">
+    <h2 id="experience-title">{t('section.experience')}</h2>
+    <ol class="timeline">
+      {
+        experience.map((job) => (
+          <li class="job">
+            <h3>
+              {job.role[locale]} · <span class="company">{job.company}</span>
+            </h3>
+            <p class="meta muted">
+              <span class="mono">{formatRange(job.start, job.end, locale)}</span>
+              {job.companyNote && <span> · {job.companyNote[locale]}</span>}
+            </p>
+            <ul class="highlights">
+              {job.highlights[locale].map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            {job.stack && (
+              <ul class="tags" aria-label={t('project.stack')}>
+                {job.stack.map((tech) => (
+                  <li class="tag">{tech}</li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .job {
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--border);
+  }
+
+  h3 {
+    margin-bottom: var(--space-1);
+  }
+
+  .company {
+    color: var(--accent);
+  }
+
+  .meta {
+    font-size: 0.875rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .highlights {
+    margin-bottom: var(--space-4);
+  }
+
+  .highlights li + li {
+    margin-top: var(--space-1);
+  }
+</style>

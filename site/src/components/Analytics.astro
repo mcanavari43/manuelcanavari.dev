@@ -1,0 +1,16 @@
+---
+/**
+ * Analytics slot (disabled by default).
+ *
+ * Renders the self-hosted Umami script only when BOTH build-time env vars are set:
+ *   PUBLIC_UMAMI_SRC         e.g. https://analytics.example.com/script.js
+ *   PUBLIC_UMAMI_WEBSITE_ID  the website id from the Umami dashboard
+ *
+ * With either value missing, nothing is rendered: no script, no request, no tracking.
+ */
+const src = import.meta.env.PUBLIC_UMAMI_SRC;
+const websiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+const enabled = Boolean(src && websiteId);
+---
+
+{enabled && <script is:inline defer src={src} data-website-id={websiteId}></script>}

@@ -1,0 +1,64 @@
+---
+import { localeNames, locales, type Locale } from '../i18n/ui';
+import { localizedPath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const pathname = Astro.url.pathname;
+---
+
+<nav class="lang-switcher" aria-label={t('lang.switcher')}>
+  <ul>
+    {
+      locales.map((code) => (
+        <li>
+          <a
+            href={localizedPath(code, pathname)}
+            lang={code}
+            hreflang={code}
+            aria-current={code === locale ? 'true' : undefined}
+          >
+            <span aria-hidden="true">{code.toUpperCase()}</span>
+            <span class="visually-hidden">{localeNames[code]}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    gap: var(--space-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: var(--radius);
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  a[aria-current='true'] {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+</style>

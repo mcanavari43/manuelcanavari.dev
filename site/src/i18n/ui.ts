@@ -1,0 +1,163 @@
+/**
+ * Single source for locales and UI strings.
+ * Adding a key to `es` forces the same key in `it` and `en` (type-checked).
+ */
+
+export const locales = ['es', 'it', 'en'] as const;
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = 'es';
+
+/** A value translated into every supported locale. */
+export type Localized<T = string> = Record<Locale, T>;
+
+export const localeNames: Localized = {
+  es: 'Español',
+  it: 'Italiano',
+  en: 'English',
+};
+
+/** BCP 47 tags used for `lang`, `hreflang` and `og:locale`. */
+export const localeTags: Localized<{ lang: string; og: string }> = {
+  es: { lang: 'es', og: 'es_ES' },
+  it: { lang: 'it', og: 'it_IT' },
+  en: { lang: 'en', og: 'en_GB' },
+};
+
+const es = {
+  'meta.title': 'Manuel Ignacio Canavari · Network & Infrastructure Engineer',
+  'meta.description':
+    'Técnico de telecomunicaciones en un ISP italiano con experiencia en redes, VoIP, automatización y desarrollo de software. En proceso de traslado a Madrid.',
+  'skip.link': 'Saltar al contenido',
+  'nav.label': 'Navegación principal',
+  'nav.experience': 'Experiencia',
+  'nav.projects': 'Proyectos',
+  'nav.howIWork': 'Cómo trabajo',
+  'nav.skills': 'Habilidades',
+  'nav.contact': 'Contacto',
+  'lang.switcher': 'Idioma',
+  'theme.toggle': 'Tema oscuro',
+  'hero.cv': 'Descargar CV',
+  'hero.projects': 'Proyectos',
+  'hero.metrics': 'Datos clave',
+  'metric.provisioning.value': '-80%',
+  'metric.provisioning.label': 'tiempo de aprovisionamiento',
+  'metric.isp.value': '3 años',
+  'metric.isp.label': 'telecomunicaciones en ISP',
+  'metric.tests.value': '~2.190',
+  'metric.tests.label': 'tests automatizados',
+  'section.experience': 'Experiencia',
+  'section.projects': 'Proyectos',
+  'section.howIWork': 'Cómo trabajo',
+  'howIWork.intro': 'Cada habilidad, con su evidencia.',
+  'section.skills': 'Habilidades',
+  'section.education': 'Formación',
+  'section.languages': 'Idiomas',
+  'section.contact': 'Contacto',
+  'date.present': 'Actualidad',
+  'project.stack': 'Stack',
+  'project.visit': 'Visitar',
+  'project.code': 'Código',
+  'contact.intro': 'Abierto a puestos en redes, infraestructura y automatización, en remoto o híbrido en Madrid.',
+  'contact.email': 'Correo',
+  'contact.linkedin': 'LinkedIn',
+  'contact.github': 'GitHub',
+  'contact.pending': 'Pendiente de completar',
+  'footer.built': 'Sitio estático hecho con Astro.',
+  'notFound.title': 'Página no encontrada',
+  'notFound.body': 'La página que buscas no existe o se ha movido.',
+  'notFound.home': 'Volver al inicio',
+};
+
+export type UiKey = keyof typeof es;
+
+export const ui: Record<Locale, Record<UiKey, string>> = {
+  es,
+  it: {
+    'meta.title': 'Manuel Ignacio Canavari · Network & Infrastructure Engineer',
+    'meta.description':
+      'Tecnico di telecomunicazioni presso un ISP italiano con esperienza in reti, VoIP, automazione e sviluppo software. In trasferimento a Madrid.',
+    'skip.link': 'Vai al contenuto',
+    'nav.label': 'Navigazione principale',
+    'nav.experience': 'Esperienza',
+    'nav.projects': 'Progetti',
+    'nav.howIWork': 'Come lavoro',
+  'nav.skills': 'Competenze',
+    'nav.contact': 'Contatti',
+    'lang.switcher': 'Lingua',
+    'theme.toggle': 'Tema scuro',
+    'hero.cv': 'Scarica il CV',
+    'hero.projects': 'Progetti',
+    'hero.metrics': 'Dati chiave',
+    'metric.provisioning.value': '-80%',
+    'metric.provisioning.label': 'tempo di provisioning',
+    'metric.isp.value': '3 anni',
+    'metric.isp.label': 'telecomunicazioni in un ISP',
+    'metric.tests.value': '~2.190',
+    'metric.tests.label': 'test automatizzati',
+    'section.experience': 'Esperienza',
+    'section.projects': 'Progetti',
+    'section.howIWork': 'Come lavoro',
+    'howIWork.intro': 'Ogni competenza, con la sua prova.',
+    'section.skills': 'Competenze',
+    'section.education': 'Formazione',
+    'section.languages': 'Lingue',
+    'section.contact': 'Contatti',
+    'date.present': 'Oggi',
+    'project.stack': 'Stack',
+    'project.visit': 'Visita',
+    'project.code': 'Codice',
+    'contact.intro': 'Disponibile per ruoli in reti, infrastruttura e automazione, da remoto o in modalità ibrida a Madrid.',
+    'contact.email': 'Email',
+    'contact.linkedin': 'LinkedIn',
+    'contact.github': 'GitHub',
+    'contact.pending': 'Da completare',
+    'footer.built': 'Sito statico realizzato con Astro.',
+    'notFound.title': 'Pagina non trovata',
+    'notFound.body': 'La pagina che cerchi non esiste o è stata spostata.',
+    'notFound.home': 'Torna alla home',
+  },
+  en: {
+    'meta.title': 'Manuel Ignacio Canavari · Network & Infrastructure Engineer',
+    'meta.description':
+      'Telecommunications technician at an Italian ISP with hands-on networking, VoIP, automation and software development. Relocating to Madrid.',
+    'skip.link': 'Skip to content',
+    'nav.label': 'Main navigation',
+    'nav.experience': 'Experience',
+    'nav.projects': 'Projects',
+    'nav.howIWork': 'How I work',
+    'nav.skills': 'Skills',
+    'nav.contact': 'Contact',
+    'lang.switcher': 'Language',
+    'theme.toggle': 'Dark theme',
+    'hero.cv': 'Download CV',
+    'hero.projects': 'Projects',
+    'hero.metrics': 'Key facts',
+    'metric.provisioning.value': '-80%',
+    'metric.provisioning.label': 'provisioning time',
+    'metric.isp.value': '3 yrs',
+    'metric.isp.label': 'ISP telecom',
+    'metric.tests.value': '~2,190',
+    'metric.tests.label': 'automated tests',
+    'section.experience': 'Experience',
+    'section.projects': 'Projects',
+    'section.howIWork': 'How I work',
+    'howIWork.intro': 'Every skill, with its evidence.',
+    'section.skills': 'Skills',
+    'section.education': 'Education',
+    'section.languages': 'Languages',
+    'section.contact': 'Contact',
+    'date.present': 'Present',
+    'project.stack': 'Stack',
+    'project.visit': 'Visit',
+    'project.code': 'Code',
+    'contact.intro': 'Open to network, infrastructure and automation roles, remote or hybrid in Madrid.',
+    'contact.email': 'Email',
+    'contact.linkedin': 'LinkedIn',
+    'contact.github': 'GitHub',
+    'contact.pending': 'To be filled in',
+    'footer.built': 'Static site built with Astro.',
+    'notFound.title': 'Page not found',
+    'notFound.body': 'The page you are looking for does not exist or has moved.',
+    'notFound.home': 'Back to home',
+  },
+};

@@ -1,0 +1,79 @@
+---
+import { isPlaceholder, site } from '../../config/site';
+import type { Locale } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const { email, linkedin, github } = site.contact;
+
+// Placeholders render as highlighted text (no link) so they are obvious before launch.
+const items = [
+  { label: t('contact.email'), value: email, href: `mailto:${email}`, text: email },
+  { label: t('contact.linkedin'), value: linkedin, href: linkedin, text: linkedin.replace(/^https?:\/\/(www\.)?/, '') },
+  { label: t('contact.github'), value: github, href: `https://github.com/${github}`, text: `github.com/${github}` },
+];
+---
+
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container">
+    <h2 id="contact-title">{t('section.contact')}</h2>
+    <p class="intro">{t('contact.intro')}</p>
+    <dl class="contact">
+      {
+        items.map((item) => (
+          <div class="row">
+            <dt>{item.label}</dt>
+            <dd>
+              {isPlaceholder(item.value) ? (
+                <span class="placeholder" title={t('contact.pending')}>
+                  {item.value} ({t('contact.pending')})
+                </span>
+              ) : (
+                <a href={item.href} rel="noopener">
+                  {item.text}
+                </a>
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .intro {
+    max-width: 42rem;
+  }
+
+  .contact {
+    display: grid;
+    gap: var(--space-3);
+    margin: var(--space-6) 0 0;
+  }
+
+  .row {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  @media (min-width: 40rem) {
+    .row {
+      grid-template-columns: 8rem 1fr;
+    }
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+</style>

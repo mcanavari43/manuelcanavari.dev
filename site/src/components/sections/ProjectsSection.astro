@@ -1,0 +1,86 @@
+---
+import { projects } from '../../data/projects';
+import type { Locale } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <h2 id="projects-title">{t('section.projects')}</h2>
+    <ul class="grid">
+      {
+        projects.map((project) => (
+          <li class="card project">
+            <article aria-labelledby={`project-${project.id}`}>
+              <h3 id={`project-${project.id}`}>{project.title[locale]}</h3>
+              <p class="context muted">{project.context[locale]}</p>
+              <p>{project.summary[locale]}</p>
+              <ul class="highlights">
+                {project.highlights[locale].map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <ul class="tags" aria-label={t('project.stack')}>
+                {project.stack.map((tech) => (
+                  <li class="tag">{tech}</li>
+                ))}
+              </ul>
+              {project.url && (
+                <p class="link">
+                  <a href={project.url} rel="noopener">
+                    {t('project.visit')} <span class="mono">{project.url.replace(/^https?:\/\//, '')}</span>
+                  </a>
+                </p>
+              )}
+              {project.repo && (
+                <p class="link">
+                  <a href={project.repo} rel="noopener">
+                    {t('project.code')} <span class="mono">{project.repo.replace(/^https?:\/\//, '')}</span>
+                  </a>
+                </p>
+              )}
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  h3 {
+    margin-bottom: var(--space-1);
+  }
+
+  .context {
+    font-size: 0.875rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .highlights {
+    margin-bottom: var(--space-4);
+  }
+
+  .highlights li + li {
+    margin-top: var(--space-1);
+  }
+
+  .link {
+    margin: var(--space-4) 0 0;
+  }
+</style>

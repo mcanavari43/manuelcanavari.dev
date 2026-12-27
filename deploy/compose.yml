@@ -1,0 +1,26 @@
+# Portfolio container on the VPS. Run from /opt/portfolio:
+#   sudo docker compose up -d
+# The host Nginx proxies manuelcanavari.dev to 127.0.0.1:9220.
+services:
+  portfolio:
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    container_name: portfolio
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9220:8080"
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+      - ./container-nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/es/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

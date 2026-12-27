@@ -1,0 +1,27 @@
+---
+import ContactSection from '../../components/sections/ContactSection.astro';
+import EducationSection from '../../components/sections/EducationSection.astro';
+import ExperienceSection from '../../components/sections/ExperienceSection.astro';
+import Hero from '../../components/sections/Hero.astro';
+import HowIWorkSection from '../../components/sections/HowIWorkSection.astro';
+import ProjectsSection from '../../components/sections/ProjectsSection.astro';
+import SkillsSection from '../../components/sections/SkillsSection.astro';
+import { locales, type Locale } from '../../i18n/ui';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+---
+
+<BaseLayout locale={locale}>
+  <Hero locale={locale} />
+  <ExperienceSection locale={locale} />
+  <ProjectsSection locale={locale} />
+  <HowIWorkSection locale={locale} />
+  <SkillsSection locale={locale} />
+  <EducationSection locale={locale} />
+  <ContactSection locale={locale} />
+</BaseLayout>
